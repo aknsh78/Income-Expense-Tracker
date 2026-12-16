@@ -1,112 +1,176 @@
-*{
+* {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
 }
-body{
-    font-family: Arial, Helvetica, sans-serif;
-    background-color: #f1f5f9;
-    color: #1e293b;
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f0f2f5;
+    color: #222;
 }
-header{
-    background-color: #2c3c61;
-     color: white;
-     text-align:center;
-     padding:20px;
+
+header {
+    background-color: #0f766e;
+    color: white;
+    text-align: center;
+    padding: 14px;
 }
-.summary{
-    display:flex;
-    justify-content: space-evenly;
-    align-items: center;
-    gap:20px;
-    padding:20px;
+
+header h1 {
+    font-size: 24px;
 }
-.summary p{
-    font-size:25px;
-    margin-top:10px;
-    
+
+.summary {
+    display: flex;
+    gap: 10px;
+    width: 95%;
+    max-width: 700px;
+    margin: 20px auto;
 }
-.income p{
-    color:green;
+
+.summary div {
+    flex: 1;
+    background-color: white;
+    text-align: center;
+    padding: 15px;
+    border-radius: 6px;
+    border: 1px solid #ddd;
 }
-.expense p{
-    color:red;
+
+.summary h2 {
+    font-size: 14px;
+    color: #555;
 }
+
+.summary p {
+    font-size: 22px;
+    font-weight: bold;
+    margin-top: 6px;
+}
+
+.income p, .income-amount {
+    color: #15803d;
+}
+
+.expense p, .expense-amount {
+    color: #dc2626;
+}
+
 .balance p {
     color: #2563eb;
 }
-.tran{
-    background-color: rgb(219, 235, 245);
-    border-radius:10px;
-    padding:20px;
-    max-width: 1300px;
-    margin: 20px auto;
-    
+
+.tran, .history {
+    width: 95%;
+    background-color: white;
+    margin: 15px auto;
+    padding: 18px;
+    border-radius: 6px;
+    border: 1px solid #ddd;
 }
-.tran h2{
-    margin-bottom:20px;
+
+.tran {
+    max-width: 700px;
 }
- label{
-    margin-bottom: 20px;
+
+.history {
+    max-width: 600px;
+}
+
+.tran h2, .history h2 {
+    font-size: 18px;
+    margin-bottom: 15px;
+    text-align: center;
+}
+
+#transactionform {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    row-gap: 12px;
+}
+
+.field {
+    width: 32%;
+}
+
+label {
+    display: block;
+    font-size: 13px;
     font-weight: bold;
-    display:block;
-    font-size: 26px;
- }
- input,select{
-    width:100%;
-    padding: 19px;
-    margin:5px;
-    font-size: 26px;
-    border: 2px solid #cbd5e1;
-    border-radius:10px;
+    margin-bottom: 5px;
+}
 
- }
- button[type="submit"]
- {
-    color:white;
-    width:100%;
-     border: none;
-     margin: 20px;
-     padding: 25px;
-     font-size:28px;
-    background-color: rgb(63, 124, 63);
-    cursor:pointer;
- }
-button[type="submit"]:hover{
-    background-color: #1c58d9;
+input, select {
+    width: 100%;
+    height: 35px;
+    padding: 6px;
+    font-size: 13px;
+    border: 1px solid #bbb;
+    border-radius: 4px;
+    background-color: white;
 }
-input:focus,select:focus
-{
-    outline: 2px solid #2563eb;
 
+input:focus, select:focus {
+    outline: 2px solid #0f766e;
 }
-table{
-    width:70%;
-    border-collapse:collapse;
-    margin:20px auto;
+
+.submit-field {
+    display: flex;
+    align-items: flex-end;
 }
-th {
-    background-color: #343f5a;
+
+button[type="submit"] {
+    width: 100%;
+    height: 35px;
+    background-color: #0f766e;
     color: white;
-    padding: 15px;
-}
-td{
-    text-align:center;
-    padding: 15px;
-     border-bottom: 1px solid #8f9daf;
-     font-size: 25px;
-     font-family: Arial, Helvetica, sans-serif;
-}
-tbody tr:hover {
-    background-color: #dbeafe;
-}
-.delete-btn, .edit-btn {
-    padding: 8px 15px;
     border: none;
-    border-radius: 5px;
-    color: white;
+    border-radius: 4px;
     cursor: pointer;
-    margin: 3px;
+}
+
+button[type="submit"]:hover {
+    background-color: #0b5c55;
+}
+
+table {
+    width: 95%;
+    margin: 10px auto;
+    border-collapse: collapse;
+    font-size: 12px;
+}
+
+th {
+    background-color: #0f766e;
+    color: white;
+    padding: 8px 5px;
+}
+
+td {
+    padding: 8px 5px;
+    text-align: center;
+    border-bottom: 1px solid #ddd;
+    overflow-wrap: anywhere;
+}
+
+tbody tr:hover {
+    background-color: #f3f4f6;
+}
+
+.income-amount, .expense-amount {
+    font-weight: bold;
+}
+
+.delete-btn, .edit-btn {
+    padding: 5px 8px;
+    border: none;
+    border-radius: 3px;
+    font-size: 11px;
+    cursor: pointer;
+    margin: 2px;
+    color: white;
 }
 
 .delete-btn {
@@ -123,4 +187,25 @@ tbody tr:hover {
 
 .edit-btn:hover {
     background-color: #1d4ed8;
+}
+
+#emptystate {
+    text-align: center;
+    color: gray;
+    font-size: 13px;
+    padding: 15px;
+}
+
+@media (max-width: 600px) {
+    .summary {
+        flex-direction: column;
+    }
+
+    .field {
+        width: 100%;
+    }
+
+    .history {
+        overflow-x: auto;
+    }
 }
