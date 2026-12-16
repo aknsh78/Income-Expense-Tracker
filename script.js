@@ -67,7 +67,15 @@ function displaytransaction() {
     for (let i = 0; i < transactions.length; i++) {
         let row = record.insertRow();
         row.insertCell().textContent = transactions[i].description;
-        row.insertCell().textContent = transactions[i].amount;
+        // row.insertCell().textContent = transactions[i].amount;
+        let amount=row.insertCell();
+        amount.textContent="₹"+transactions[i].amount;
+        if(transactions[i].type==="income"){
+            amount.cellname="income-amount";
+        }
+        else{
+            amount.cellname="expense-amount";
+        }
         row.insertCell().textContent = transactions[i].type;
         row.insertCell().textContent = transactions[i].category;
         row.insertCell().textContent = transactions[i].date;
@@ -77,6 +85,7 @@ function displaytransaction() {
         button.onclick = function () {
             deletetransaction(i);
         }
+        button.className = "delete-btn";
         let action = row.insertCell();
         action.appendChild(button);
 
@@ -85,9 +94,17 @@ function displaytransaction() {
         editbutton.onclick = function () {
             Edittransaction(i);
         }
+        editbutton.className = "edit-btn";
         action.appendChild(editbutton);
     }
     updateSummary();
+    
+    if(transactions.length==0){
+        document.getElementById("emptystate").style.display="block";
+    }
+    else{
+        document.getElementById("emptystate").style.display="none";
+    }
     
 
 }

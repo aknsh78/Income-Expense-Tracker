@@ -1,0 +1,126 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+body{
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: #f1f5f9;
+    color: #1e293b;
+}
+header{
+    background-color: #2c3c61;
+     color: white;
+     text-align:center;
+     padding:20px;
+}
+.summary{
+    display:flex;
+    justify-content: space-evenly;
+    align-items: center;
+    gap:20px;
+    padding:20px;
+}
+.summary p{
+    font-size:25px;
+    margin-top:10px;
+    
+}
+.income p{
+    color:green;
+}
+.expense p{
+    color:red;
+}
+.balance p {
+    color: #2563eb;
+}
+.tran{
+    background-color: rgb(219, 235, 245);
+    border-radius:10px;
+    padding:20px;
+    max-width: 1300px;
+    margin: 20px auto;
+    
+}
+.tran h2{
+    margin-bottom:20px;
+}
+ label{
+    margin-bottom: 20px;
+    font-weight: bold;
+    display:block;
+    font-size: 26px;
+ }
+ input,select{
+    width:100%;
+    padding: 19px;
+    margin:5px;
+    font-size: 26px;
+    border: 2px solid #cbd5e1;
+    border-radius:10px;
+
+ }
+ button[type="submit"]
+ {
+    color:white;
+    width:100%;
+     border: none;
+     margin: 20px;
+     padding: 25px;
+     font-size:28px;
+    background-color: rgb(63, 124, 63);
+    cursor:pointer;
+ }
+button[type="submit"]:hover{
+    background-color: #1c58d9;
+}
+input:focus,select:focus
+{
+    outline: 2px solid #2563eb;
+
+}
+table{
+    width:70%;
+    border-collapse:collapse;
+    margin:20px auto;
+}
+th {
+    background-color: #343f5a;
+    color: white;
+    padding: 15px;
+}
+td{
+    text-align:center;
+    padding: 15px;
+     border-bottom: 1px solid #8f9daf;
+     font-size: 25px;
+     font-family: Arial, Helvetica, sans-serif;
+}
+tbody tr:hover {
+    background-color: #dbeafe;
+}
+.delete-btn, .edit-btn {
+    padding: 8px 15px;
+    border: none;
+    border-radius: 5px;
+    color: white;
+    cursor: pointer;
+    margin: 3px;
+}
+
+.delete-btn {
+    background-color: #dc2626;
+}
+
+.edit-btn {
+    background-color: #2563eb;
+}
+
+.delete-btn:hover {
+    background-color: #b91c1c;
+}
+
+.edit-btn:hover {
+    background-color: #1d4ed8;
+}
